@@ -39,16 +39,16 @@ export function makeConnectivity(connectivityEvents: Promise<Core['connectivityE
 			),
 			inbox$
 			.pipe(
-				map(({ service, type, ping, error, slowSocket, socketClosed }) => ({
+				map(({ service, type, pingDuration, error }) => ({
 					isOnline: net.isOnline(),
-					wsEvent: { service, type, ping, error, slowSocket, socketClosed }
+					wsEvent: { service, type, pingDuration, error }
 				} as ConnectivityEvent))
 			),
 			storage$
 			.pipe(
-				map(({ service, type, ping, error, slowSocket, socketClosed }) => ({
+				map(({ service, type, pingDuration, error }) => ({
 					isOnline: net.isOnline(),
-					wsEvent: { service, type, ping, error, slowSocket, socketClosed }
+					wsEvent: { service, type, pingDuration, error }
 				} as ConnectivityEvent))
 			)
 		)

@@ -17,12 +17,12 @@
 
 import { dohAt } from 'core-3nweb-client-lib';
 import { promises as dns } from 'dns';
-import { DnsResolver, wrapNetworkFns } from 'core-3nweb-client-lib/build/lib-client/networks';
+import { DnsResolver, wrapNetworkFns } from 'core-3nweb-client-lib/build/lib-common/service-clients/networks';
 import { makeRequestFromNode } from "core-3nweb-client-lib/build/lib-common-on-node/request-from-node";
 import { makeServiceEventsSourceFromNode } from 'core-3nweb-client-lib/build/lib-common-on-node/websocket-from-node';
 import { dohURLs } from './confs';
 import type { Agent } from 'https';
-import { OpenServiceEventsSource, RequestFn } from 'core-3nweb-client-lib/build/lib-client/request-utils';
+import { OpenServiceEventsSource, RequestFn } from 'core-3nweb-client-lib/build/lib-common/service-clients/request-utils';
 import { SOCKS5_PROXY } from './process-args';
 
 // import of this module wants newer ts module resolution, but browserifying we do for preloads isn't

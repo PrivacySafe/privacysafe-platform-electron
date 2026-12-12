@@ -21,7 +21,7 @@ import { bundleVersion } from "./bundle-version";
 import { parse3NWebURL } from "./electron/custom-url-schemas";
 import { UTIL_INVOCATION_ARGS, cliUsageTxt } from "./process-args";
 import { listInstalledBundledApps } from "./caps/system/system-places";
-import { CheckResult, CheckStart } from "core-3nweb-client-lib/build/lib-client/service-checks";
+import { CheckResult, CheckStart } from "core-3nweb-client-lib/build/lib-common/service-clients/service-checks";
 import { makeNetworksParts } from "./networks";
 
 

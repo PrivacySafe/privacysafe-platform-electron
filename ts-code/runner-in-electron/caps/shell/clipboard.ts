@@ -43,7 +43,7 @@ function addWriteMethodsTo(cap: Clipboard): Clipboard {
 	};
 	cap.writeHTML = async (markup) => {
 		clipboard.write([
-			new ClipboardItem({ htmlMime: markup })
+			new ClipboardItem({ [htmlMime]: markup })
 		]);
 	};
 	cap.writeRTF = async (text) => {
