@@ -22,6 +22,7 @@ import { appDirs, makeLogger } from 'core-3nweb-client-lib';
 import { spawn } from 'child_process';
 import { defer, Deferred } from '../platform/lib-common/processes/deferred';
 import { DATA_DIR_NAME, DEFAULT_SIGNUP_URL, isInAsar, toAsarUnpacked, PLATFORM_NAME } from './bundle-confs';
+import { platformVersion } from './bundle-version';
 
 export const SIGNUP_URL = (CUSTOM_SIGNUP_URL ?
 	CUSTOM_SIGNUP_URL : DEFAULT_SIGNUP_URL
@@ -53,7 +54,7 @@ export const volumeMountDir = join(appDir, 'volumes', PLATFORM_NAME);
 
 export const {
 	appLog, logError, logWarning, recordUnhandledRejectionsInProcess, removeOlderLogs
-} = makeLogger(utilDir);
+} = makeLogger(utilDir, platformVersion);
 
 export const dohURLs: { url: string; type: 'legacy'|'json' }[] = [
 	{ url: `https://doh.libredns.gr/dns-query`, type: 'legacy'},

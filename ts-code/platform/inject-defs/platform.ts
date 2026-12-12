@@ -105,5 +105,7 @@ export interface PlatformResources {
 
 	getServiceForCAP?: (caller: Component, capName: string) => Promise<Service>;
 
+	platformVersion: string;
+
 }
 

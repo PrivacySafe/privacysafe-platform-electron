@@ -37,6 +37,7 @@ import { bytes as random } from './lib-common/random-node';
 import { getServiceForCAP } from './caps/cap-over-rpc-from-platform';
 import { sysFilesOnDevice } from 'core-3nweb-client-lib/build/lib-common-on-node/device-fs-places';
 import { makeNetworksParts } from './networks';
+import { platformVersion } from './bundle-version';
 
 const logging: Logging = { appLog, logError, logWarning, recordUnhandledRejectionsInProcess, removeOlderLogs };
 
@@ -79,6 +80,7 @@ export function makePlatformResources(): PlatformResources {
 		showSystemErrorBox: dialog.showErrorBox.bind(dialog),
 		getSytemFormFactor,
 		sysFilesOnDevice: sysFilesOnDevice,
-		getServiceForCAP
+		getServiceForCAP,
+		platformVersion
 	};
 }
