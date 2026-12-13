@@ -17,13 +17,11 @@
 
 import { Core } from 'core-3nweb-client-lib';
 import { net } from 'electron';
-import { interval, map, merge, Subscription, tap } from 'rxjs';
+import { map, merge, Subscription, tap } from 'rxjs';
 import { ObserversSet } from '../../platform/lib-common/observer-utils';
 
 type ConnectivityEvent = web3n.connectivity.ConnectivityEvent;
 type ConnectivityCAP = web3n.connectivity.Connectivity;
-
-const CHECK_INTERVAL_MILLIS = 30*1000;
 
 export function makeConnectivity(connectivityEvents: Promise<Core['connectivityEvents']>) {
 
@@ -31,24 +29,18 @@ export function makeConnectivity(connectivityEvents: Promise<Core['connectivityE
 	let checkProc: Subscription|undefined = undefined;
 	connectivityEvents.then(({ inbox$, storage$ }) => {
 		checkProc = merge(
-			interval(CHECK_INTERVAL_MILLIS)
-			.pipe(
-				map(() => ({
-					isOnline: net.isOnline()
-				} as ConnectivityEvent))
-			),
 			inbox$
 			.pipe(
-				map(({ service, type, pingDuration, error }) => ({
-					isOnline: net.isOnline(),
-					wsEvent: { service, type, pingDuration, error }
+				map(ev => ({
+					isOnline: ((ev.type === 'ping') || (ev.type === 'connected')),
+					wsEvent: ev
 				} as ConnectivityEvent))
 			),
 			storage$
 			.pipe(
-				map(({ service, type, pingDuration, error }) => ({
-					isOnline: net.isOnline(),
-					wsEvent: { service, type, pingDuration, error }
+				map(ev => ({
+					isOnline: ((ev.type === 'ping') || (ev.type === 'connected')),
+					wsEvent: ev
 				} as ConnectivityEvent))
 			)
 		)
